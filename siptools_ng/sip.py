@@ -115,12 +115,11 @@ class SIP:
 
         :returns: Path where the signature file was written to.
         """
-        signature = dpres_signature.signature.create_signature(
+        dpres_signature.signature.create_signature(
             output_directory, sign_key_filepath, [METS_FILENAME]
         )
 
         signature_filepath = output_directory / SIGNATURE_FILENAME
-        signature_filepath.write_bytes(signature)
         return signature_filepath
 
     def _write_sip(
