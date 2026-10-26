@@ -123,9 +123,8 @@ def test_signature_in_sip(tmp_path, simple_sip):
     assert signature_filepath.is_file()
 
     mets_filepath = extracted_filepath / "mets.xml"
-    sha_hash = hashlib.sha256(mets_filepath.read_bytes()).hexdigest()
-    assert f"mets.xml:sha256:{sha_hash}" in signature_filepath.read_text(
-        "utf-8")
+    sha_hash = hashlib.sha1(mets_filepath.read_bytes()).hexdigest()
+    assert f"mets.xml:sha1:{sha_hash}" in signature_filepath.read_text("utf-8")
 
 
 def test_sip_is_tar_file(tmp_path, simple_sip):
