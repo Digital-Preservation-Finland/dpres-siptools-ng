@@ -1,12 +1,10 @@
 """Test SIPs."""
 import hashlib
 import tarfile
-from pathlib import Path
 
 import lxml
 import pytest
-from mets_builder import METS, MetsProfile, StructuralMap
-from mets_builder.digital_object import DigitalObject
+from mets_builder import StructuralMap
 from mets_builder.metadata import (DigitalProvenanceAgentMetadata,
                                    DigitalProvenanceEventMetadata,
                                    ImportedMetadata,
@@ -57,7 +55,7 @@ def test_creating_sip_with_zero_files(simple_mets):
     with pytest.raises(ValueError) as error:
         sip.finalize(
             output_filepath="sip.tar",
-            sign_key_filepath="tests/data/rsa-keys.crt"
+            sign_key_filepath="tests/data/ml-dsa-keys.crt"
         )
     assert str(error.value) == "SIP does not contain any digital objects."
     assert len(sip.mets.structural_maps) == 0
@@ -81,7 +79,7 @@ def test_creating_sip_to_existing_filepath(simple_sip):
     with pytest.raises(FileExistsError) as error:
         simple_sip.finalize(
             output_filepath="tests/data/test_file.txt",
-            sign_key_filepath="tests/data/rsa-keys.crt"
+            sign_key_filepath="tests/data/ml-dsa-keys.crt"
         )
     assert str(error.value) == (
         "Given output filepath 'tests/data/test_file.txt' exists already."
@@ -94,7 +92,7 @@ def test_mets_in_sip(tmp_path, simple_sip):
 
     simple_sip.finalize(
         output_filepath=output_filepath,
-        sign_key_filepath="tests/data/rsa-keys.crt"
+        sign_key_filepath="tests/data/ml-dsa-keys.crt"
     )
 
     _extract_sip(output_filepath, extracted_filepath)
@@ -114,7 +112,7 @@ def test_signature_in_sip(tmp_path, simple_sip):
 
     simple_sip.finalize(
         output_filepath=output_filepath,
-        sign_key_filepath="tests/data/rsa-keys.crt"
+        sign_key_filepath="tests/data/ml-dsa-keys.crt"
     )
 
     _extract_sip(output_filepath, extracted_filepath)
@@ -134,7 +132,7 @@ def test_sip_is_tar_file(tmp_path, simple_sip):
 
     simple_sip.finalize(
         output_filepath=output_filepath,
-        sign_key_filepath="tests/data/rsa-keys.crt"
+        sign_key_filepath="tests/data/ml-dsa-keys.crt"
     )
     assert tarfile.is_tarfile(output_filepath)
 

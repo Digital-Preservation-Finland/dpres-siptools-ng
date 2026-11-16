@@ -154,12 +154,12 @@ and copies of all the files.
 
    sip.finalize(
         output_filepath="sip.tar",
-        sign_key_filepath="rsa-keys.crt"
+        sign_key_filepath="ml-dsa-keys.crt"
     )
 
 .. note::
 
-   `rsa-keys.crt` is the signing key used to create a digital signature for the
+   `ml-dsa-keys.crt` is the signing key used to create a digital signature for the
    SIP.
 
    See the `instructions on the National Digital Preservation Service site <https://digitalpreservation.fi/user_guide/deployment>`_

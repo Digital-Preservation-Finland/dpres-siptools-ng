@@ -54,7 +54,7 @@ def test_file_location_in_sip(tmp_path, simple_mets):
     sip = SIP(mets=simple_mets, files=files)
     sip.finalize(
         output_filepath=output_filepath,
-        sign_key_filepath="tests/data/rsa-keys.crt"
+        sign_key_filepath="tests/data/ml-dsa-keys.crt"
     )
 
     _extract_sip(output_filepath, extracted_filepath)
@@ -262,7 +262,7 @@ def test_generating_sip_from_directory(tmp_path, simple_mets):
     )
     sip.finalize(
         output_filepath=output_filepath,
-        sign_key_filepath="tests/data/rsa-keys.crt"
+        sign_key_filepath="tests/data/ml-dsa-keys.crt"
     )
 
     _extract_sip(output_filepath, extracted_filepath)
